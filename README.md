@@ -1,140 +1,127 @@
-# PromptFit 0.3.10
+<img src="icons/icon128.png" width="88" alt="PromptFit logo">
 
-Estensione per Chrome che mostra energia e acqua stimate nella barra sotto le risposte testuali di ChatGPT. Fulmine e goccia aprono dettagli distinti; il popup contiene totali locali e CSV.
+# PromptFit
 
-## Correzione della 0.3.10: attese dei test basate sul risultato
+**Energy, emissions and water-use estimates inside ChatGPT.**
 
-La prima esecuzione completa della 0.3.9 sul Mac aveva ottenuto 312/313: il caso Invio → click → submit di Nuova chat controllava il record dopo una pausa fissa di 400 ms. La 0.3.10 aggiorna le attese nell’intera suite del controller, preservando tutte le asserzioni. Attende scansione iniziale, indicatori sani, associazione della domanda e record salvati, con limite di 5 secondi e diagnostica in caso di timeout. Il caso interessato usa frame sospesi e verifica anche il timer di riserva.
+PromptFit is a Chrome extension that adds resource-use estimates beneath ChatGPT replies. A popup brings recorded activity together across conversations and offers feedback on prompting habits.
 
-Con le dipendenze fornite dall’utente, npm test della 0.3.10 è stato eseguito nell’ambiente Linux di preparazione: **313/313 superati**, nessun fallimento o test saltato e uscita normale, in 21098,474244 ms. Una prova controllata che ripristina soltanto la pausa di 400 ms riproduce l’errore zero record anziché uno. La verifica manuale finale delle due schede in Chrome resta da completare.
+Built by **Giovanni Ufrasi and Giulia** for the Software Engineering course at **Bocconi University**. The project received **10/10**.
 
-## Correzione della 0.3.9: completamento nelle due schede
+![PromptFit showing resource estimates, everyday equivalents and the training dashboard inside ChatGPT](docs/images/dashboard.png)
 
-Durante la prova manuale con due schede, indicatori e salvataggi della 0.3.8 sono arrivati soltanto dopo aver cambiato conversazione e riaperto la chat: conteggio 12, poi 13 e 14. Una ripetizione è riuscita. Mancando la diagnostica durante il blocco, la causa di quell’episodio rimane da confermare.
+## Why we built it
 
-I test hanno riprodotto due difetti del codice: una scansione dipendeva interamente da un frame che poteva rimanere sospeso, e uno Stop nascosto poteva far risultare ancora in corso una risposta conclusa. Ora il frame compete con un timer di riserva; visibilitychange, focus e pageshow riprendono il lavoro. Ogni lavoro ha un’identità: un callback tardivo non può consumare una scansione successiva. Il controller annulla frame, timer e listener quando viene fermato. Una pagina ferma non viene interrogata continuamente.
+Choosing an AI model is easy. Understanding the environmental impact of that choice is harder. PromptFit brings estimates into the conversation, where users choose models and read their answers. Everyday equivalents help make small quantities easier to interpret, while usage history shows how individual replies add up.
 
-Lo stato di generazione considera gli Stop visibili e, quando il documento ha geometria, renderizzati. Nei DOM sintetici senza layout resta il riconoscimento semantico. La diagnostica include scheduling con visibilità, lavoro pendente, età della coda e origine delle scansioni. I timer possono essere rallentati o congelati dal browser: i 250 ms di riserva non sono una garanzia di aggiornamento delle schede sospese.
+The project combines a browser extension, an existing environmental impact model and a local dashboard. Making that integration reliable across ChatGPT's changing interface became a central engineering challenge.
 
-## Correzione della 0.3.8: attendere il risultato nei test asincroni
+## What it does
 
-La suite completa 0.3.7 ha terminato normalmente sul Mac, con 297 test superati e un fallimento nel caso Invio su DOM legacy. I due casi Invio e Cmd+Invio sono poi passati isolati. Quel test aspettava 400 ms prima di verificare il record, mentre il controller deve prima osservare la risposta, attenderne la stabilità e completare la scrittura. Una pausa fissa non garantisce questa sequenza sotto carico.
+- **Adds indicators to individual replies.** Energy in Wh, climate impact in g CO₂e and on-site water use in mL appear beside ChatGPT's response controls.
+- **Explains the numbers.** Detail popovers show the estimation range and equivalents such as the running time of a 10 W LED bulb.
+- **Tracks usage locally.** View totals for the current conversation or across recorded chats, with time filters and CSV export.
+- **Offers optional training feedback.** A daily score, weekly leaves, streaks and rotating tips encourage users to consider model choice, conversation length and reasoning settings.
+- **Summarizes longer periods.** Monthly and yearly recaps present recorded usage and prompting habits.
+- **Supports six interface languages.** English, Italian, Spanish, French, German and Portuguese.
 
-Il test ora attende l’indicatore iniziale e poi il record effettivamente scritto, con un limite di 5 secondi per ogni condizione. Se scade, mostra fase, errore e stato delle scansioni; le asserzioni su identità, modello, origine e numero di record restano obbligatorie. Un nuovo caso ritarda i frame di 450 ms, oltre la precedente pausa fissa, e verifica il salvataggio automatico. Il test non forza le scansioni. Il comportamento dell’estensione resta quello della 0.3.7.
+![Energy estimate for a single reply, with the model, LED equivalent, EcoLogits range and source](docs/images/response-details.png)
 
-## Correzione della 0.3.7: scansioni stabili e chiusura dei test
+## Try it locally
 
-Nella suite completa della 0.3.6 due test DOM fallivano e il processo restava aperto. Ripetuti da soli sul Mac, entrambi passavano. L’osservazione degli stili aggiunta nella 0.3.6 rendeva visibile un ciclo: il browser serializza alcuni valori CSS, per esempio 0 come 0px, mentre il widget confrontava il valore letto con il testo originale. Ogni scansione poteva così riscrivere gli stessi stili e avviare un’altra scansione.
+You need desktop Google Chrome. The repository includes the JavaScript bundles required to load the extension.
 
-La 0.3.7 confronta valori serializzati dallo stesso CSSOM del documento, conservando il ripristino degli stili modificati dalla pagina. I test del controller chiudono inoltre ogni finestra jsdom dopo il test, anche se un’asserzione fallisce. Due test unitari e un test DOM coprono la stabilità delle scansioni. Il runner continua a usare l’uscita normale di Node: non nasconde timer aperti con un’uscita forzata.
+1. Download this repository through **Code → Download ZIP** and extract it, or clone it with the command below.
+2. Open `chrome://extensions` in Chrome.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the extracted project folder containing `manifest.json`.
+5. Open or reload ChatGPT and generate a reply.
+6. Click an indicator for details, or open PromptFit from Chrome's extensions menu for the dashboard.
 
-## Correzione della 0.3.6: scegliere la vista renderizzata
+```bash
+git clone https://github.com/giovanniufrasi/PromptFit.git
+cd PromptFit
+```
 
-La misura fornita dal browser dell’utente mostrava due indicatori in rami con rettangoli tutti nulli, mentre la barra Copia visibile misurava 507 × 32 pixel. I selettori potevano scegliere rappresentazioni inattive presenti nello stesso DOM.
+Hovering over an indicator previews its details. Clicking keeps the panel open, and Escape closes it. Turning training off hides coaching while estimation and recording continue.
 
-La 0.3.6 dà precedenza alle barre renderizzate e a quelle nella finestra. Quando è disponibile una rappresentazione con layout, le copie senza geometria vengono escluse dall’elenco dei messaggi attivi. La barra già associata viene rivalutata quando la vista cambia. Se il DOM non fornisce geometria, il percorso semantico rimane disponibile.
+## How it works
 
-Il controller osserva anche stile, visibilità, scroll e ridimensionamento. La diagnostica delle barre include rendered e dimensions. I colori, le icone, i valori e i dettagli mantengono il formato già richiesto; il motore dei consumi non cambia.
+1. A content script observes page changes through `MutationObserver` and listens for prompt-submission events.
+2. The ChatGPT adapter associates each new reply with model information captured from the selector or response metadata.
+3. `js-tiktoken`, using `o200k_base`, counts tokens in the visible response text.
+4. PromptFit passes the model profile and visible output token count to the bundled EcoLogits.js estimator.
+5. The interface converts units and displays the estimates through widgets with Shadow DOM.
+6. The content script sends a usage record to a background service worker. It serializes writes to `chrome.storage.local`, and the popup aggregates those records.
 
-## Correzione della 0.3.5: seguire il messaggio durante i cambi di URL
+Conversation text is processed transiently in the browser. Persistent usage records contain metadata such as token counts, model identity, timestamps and estimates. Calculations run locally in the extension.
 
-La diagnostica reale 0.3.4 mostrava una nuova domanda corrispondente al prompt, nessun evento duplicato e associazione annullata prima della risposta per un altro cambio di ID della chat. La conservazione basata sui percorsi e sul comando Nuova chat era ancora troppo restrittiva.
+## Engineering work
 
-La 0.3.5 conserva la selezione quando il DOM contiene la domanda già riconosciuta con la stessa identità, anche se l’URL cambia più volte. L’adapter legge anche i metadati data-chatgpt-search-message-ids, indipendenti dal contenitore del turno. Un rimontaggio del DOM può quindi mantenere l’associazione. Se l’ID viene assegnato più tardi, il controller può seguire lo stesso nodo finché non emerge un’identità stabile diversa.
+Several details of a dynamic chat interface required explicit handling.
 
-Lo stesso testo con un altro ID non basta a trasferire il modello. L’apertura esplicita di un’altra conversazione continua ad annullare la richiesta; una domanda già associata non viene sostituita da un’altra con testo uguale. In diagnostica la continuazione può avere evidence: matched-user oppure matched-response, senza esporre l’ID effettivo.
+- **Virtualized messages.** ChatGPT can keep hidden copies of content in the DOM. PromptFit checks rendered geometry when selecting message controls.
+- **Replaced action bars.** The page can recreate the controls below a reply. The extension restores missing indicators and avoids duplicates.
+- **Navigation during generation.** Starting a new conversation can change its URL while a reply is being created. Submission tracking helps associate the model and saved record with the correct answer.
+- **Background tabs and concurrent writes.** Scheduling includes a timer fallback for paused animation frames. A shared writer serializes storage operations across tabs.
+- **Stable recording.** Repeated scans preserve a single record per response. Deletion invalidates late writes, and opening an existing conversation does not import historical replies into usage totals.
 
-## Correzioni della 0.3.4: eventi di invio e menu
+## Development and testing
 
-Un invio da tastiera può produrre keydown, un click attivato dalla tastiera o dallo script della pagina e submit. La 0.3.3 raggruppava keydown/submit ma non il click intermedio: una seconda acquisizione poteva consumare e perdere l’intenzione Nuova chat. La 0.3.4 conserva la prima acquisizione per questi eventi collegati. Due nuove pressioni reali di Invio restano due richieste distinte, anche se il prompt è identico.
+The extension uses JavaScript, HTML and CSS on Chrome's Manifest V3 platform. EcoLogits.js supplies the impact calculations. `js-tiktoken` supplies tokenization. Development tooling includes Node.js, jsdom and esbuild.
 
-I controlli con href frammento, per esempio #model, o href vuoto non sono classificati come apertura della conversazione indicata da pathname. Un comando esplicito Nuova chat rimane riconosciuto anche se usa un frammento.
+Use **Node.js 24.22.3**, the version documented for this project, to install dependencies and run the checks.
 
-scan.modelDetection include duplicateSubmissionEvents e recentSubmissions, limitato agli ultimi quattro invii. La cronologia contiene origine, modello acquisito, stato ed esiti booleani del confronto con la nuova domanda. Non contiene testo, URL o ID di conversazione e non è salvata nei record. Aiuta a distinguere l’invio sotto esame da navigazioni e invii successivi. Il motore dei consumi non cambia.
+```bash
+npm ci
+npm test
+```
 
-## Correzione della 0.3.3: intenzione Nuova chat
+The suite covers estimation and unit conversions, model selection, DOM integration, event scheduling, storage consistency, dashboard logic and interface behavior. Included upstream numerical fixtures check the EcoLogits integration.
 
-Nella prova reale 0.3.2 il modello veniva riconosciuto tramite il recupero durante la generazione. La diagnostica della nuova chat indicava che l’invio era stato annullato nel passaggio tra due ID di conversazione, con 12 messaggi presenti al momento dell’acquisizione. La sola analisi dell’URL non distingue la creazione di una chat mentre il percorso precedente è ancora visibile dall’apertura di una conversazione esistente.
+| Command | Purpose |
+| --- | --- |
+| `npm run test:unit` | Run the unit/API subset |
+| `npm run build:vendor` | Rebuild the tokenizer bundle |
+| `npm run build:ecologits` | Rebuild EcoLogits from the included source |
+| `npm run check:ecologits` | Check source hashes and bundle consistency |
+| `npm run build:zip` | Package the project, using Python 3 |
 
-La 0.3.3 riconosce il comando Nuova chat/New chat e il collegamento alla home. Questa azione annulla l’eventuale invio della vecchia chat e prepara un’intenzione utilizzabile soltanto dall’invio successivo. Quel nuovo invio conserva il modello anche se l’URL passa direttamente dal vecchio ID al nuovo. Aprire una conversazione esistente o usare Indietro/Avanti annulla l’intenzione; il titolo arbitrario di una chat non prevale sul suo collegamento.
+## Estimation scope and limitations
 
-Il salvataggio aspetta il nuovo ID se la risposta finisce prima dell’aggiornamento dell’URL. Un submit emesso dopo lo stesso keydown/click conserva la prima acquisizione. In diagnostica, newChatIntents, lastSubmissionForNewChat e lastNavigation.evidence distinguono questo percorso dal recupero durante la generazione. Il testo dei messaggi e gli URL non sono inclusi nel report.
+The main estimate covers **visible output tokens** using a catalog model profile. Prompt input, conversation history, hidden reasoning, images and tool activity fall outside that calculation. The chosen reasoning level does not directly multiply the displayed estimate. Training uses separate heuristics to assess reasoning behavior.
 
-## Correzione della 0.3.2: modello perso al cambio di URL
+Hardware and data-center conditions come from EcoLogits assumptions. Proprietary model details may be incomplete, and returned ranges reflect modeling assumptions. PromptFit displays the midpoint of each range. Some screenshots abbreviate climate impact as CO₂, while the underlying quantity is CO₂-equivalent.
 
-La diagnostica della prova reale 0.3.1 mostrava il modello acquisito all’invio e poi perso con lastBinding: cancelled-navigation. Il controllo del percorso accettava soltanto la creazione da / o /new con una pagina senza messaggi. Questa regola poteva annullare un invio valido.
+When a dedicated profile is missing, PromptFit marks a reference estimate with **≈**. The bundled catalog is a snapshot and needs maintenance as new models appear. Coaching rules also use project-specific thresholds, so a suggestion to try a lighter model requires the user to judge whether its answer meets the task's needs.
 
-La 0.3.2 mantiene la selezione durante il passaggio da un percorso senza ID di conversazione a uno con ID, anche se React mostra ancora il thread precedente. Riconosce inoltre lo stesso ID di chat in percorsi diversi. Il passaggio tra due ID differenti annulla la richiesta pendente. Per associare la risposta rimane obbligatoria la comparsa della nuova domanda corrispondente al prompt acquisito.
+ChatGPT interface changes can affect detection. The dashboard covers responses successfully recorded by the extension in the browser.
 
-La diagnostica scan.modelDetection.lastNavigation riporta la decisione e le categorie dei percorsi, senza salvare URL, ID della conversazione o testo dei messaggi. Il calcolo dei consumi non cambia.
+## Explore the code
 
-## Correzioni della 0.3.1
+| Location | Responsibility |
+| --- | --- |
+| `manifest.json` | Extension configuration, permissions and entry points |
+| `src/content.js` | Page lifecycle and coordination |
+| `src/adapters/chatgpt.js` | ChatGPT-specific detection and text extraction |
+| `src/tokenizer/` | Token counting and fallback |
+| `src/estimator/` | Profile selection and estimator integration |
+| `src/ui/` | Indicators, detail panels, localization and formatting |
+| `src/storage/` | Records, background writer, reporting and training rules |
+| `popup/` and `wrapped/` | Dashboard and recap interfaces |
+| `test/` | Unit and simulated-DOM tests |
+| `vendor/` | Bundled dependencies and EcoLogits source |
+| `docs/` and `notebook/` | Methodology, development history and experiments |
 
-L’associazione tra invio e risposta funziona anche quando il sito assegna chiavi diverse alla domanda e alla risposta, oppure espone soltanto gli ID dei messaggi. Non dipende più da una chiave di turno condivisa o dall’osservazione dello streaming.
+The active scripts are listed in `manifest.json`. Earlier estimators and experiments remain in the repository as development history. Detailed methodology and architecture notes are available in Italian.
 
-Il testo del compositore conserva la separazione tra i paragrafi. Sono acquisiti anche Cmd+Invio e Ctrl+Invio; la registrazione richiede comunque una nuova domanda corrispondente nella conversazione. Il modello selezionato dopo l’invio non modifica quello già associato alla risposta.
+## Credits and documentation
 
-Nel popup, Diagnostica distingue modelSelection (lettura attuale del selettore) da scan.modelDetection (acquisizione all’invio e associazione alla risposta). Quest’ultimo contiene soltanto contatori, lo slug del modello e lo stato dell’associazione, senza il testo del prompt o della risposta. Se una nuova risposta resta senza modello, annotare entrambi i campi.
+PromptFit's work covers the browser integration, response tracking, profile handling, interface, storage and coaching. EcoLogits provides the impact models and catalog data. `js-tiktoken` provides the tokenization implementation.
 
-## Sol 6.1 e modelli non documentati
-
-Il catalogo completo dello ZIP EcoLogits.js fornito dall'utente contiene già gpt-6.1-sol. La 0.3.0 usa direttamente quel profilo. Gli N/D della 0.2.0 derivavano dal catalogo locale limitato a otto profili.
-
-Per i modelli assenti dal catalogo viene prodotta una stima di riferimento:
-- si cerca la versione GPT documentata più recente della stessa famiglia nominale, se riconoscibile;
-- se non c'è una famiglia corrispondente, oppure il modello è ignoto, si usa il riferimento predefinito GPT-6.1 Sol;
-- il numero è preceduto da ≈, il tooltip indica il riferimento e i dettagli mostrano il profilo sostitutivo;
-- l'identità osservata della risposta rimane distinta dal profilo di calcolo.
-
-La regola di scelta è una convenzione di PromptFit, non una dimostrazione che i due modelli abbiano lo stesso consumo.
-
-## Motore ufficiale incluso
-
-Il codice del pacchetto @ecologits/ecologits.js, versione dichiarata 3.0.0, viene dallo ZIP ricevuto ed è incluso senza modifiche ai sorgenti in vendor/ecologits.js-3.0.0/. Il relativo manifest dichiara un riferimento Python EcoLogits 0.11.2.
-
-Il bundle browser vendor/ecologits-3.0.0.js viene generato localmente dai sorgenti TypeScript. Il calcolo chiama llmImpacts della libreria: le equazioni non sono riscritte da PromptFit. Non servono API key né un servizio remoto.
-
-L'input numerico osservato è il numero di token della risposta visibile. La latenza proviene dal catalogo e dalle stime del motore. Prompt reale, cronologia e ragionamento nascosto non sono passati come token al motore. I numeri rimangono stime, non misure dei server OpenAI.
-
-## Aggiornamento
-
-1. Estrarre lo ZIP e aggiornare la cartella dell'estensione già caricata, mantenendone il percorso se si vogliono conservare i dati locali.
-2. Premere Ricarica sulla scheda di PromptFit in chrome://extensions. Tenere attiva una sola copia.
-3. Ricaricare tutte le schede ChatGPT già aperte con Cmd+R su Mac o Ctrl+R su Windows/Linux.
-4. Aprire il popup e verificare v0.3.10.
-
-Gli indicatori delle risposte già aperte vengono ricalcolati, ma lo storico non viene importato automaticamente nei totali. Inviare una nuova domanda per verificare una nuova registrazione.
-
-I vecchi record sono conservati ed esportabili; il popup non li somma al metodo corrente. Il CSV mantiene distinti modello osservato, profilo usato, tipo di stima e metodo. Le stime di riferimento sono conteggiate esplicitamente nel riepilogo.
-
-## Verifica rapida
-
-Su Sol 6.1 aspettarsi numeri, con “Modello presente nel catalogo” nei dettagli. Per una risposta con modello ignoto aspettarsi ≈ e “Stima di riferimento”, senza attribuirle retroattivamente Sol 6.1 come identità.
-
-Aprire demo/verifica.html per 17 controlli sintetici. La demo comprende anche un modello fittizio assente dal catalogo, usato soltanto per verificare il riferimento automatico.
-
-Provare inoltre due schede, nessun duplicato dopo scansioni o ricariche e Azzera. La cancellazione resetta anche lo stato di registrazione dei controller, così un metadato tardivo non fa riapparire un vecchio record.
-
-## Test e build
-
-Node.js 24.22.3 è la versione usata nella preparazione.
-
-- npm run test:unit esegue la suite senza dipendenze esterne.
-- npm ci e npm test eseguono anche i test DOM con jsdom.
-- npm run build:ecologits rigenera il bundle dal codice incluso, usando la rimozione dei tipi di Node 24; non usa npm o Turborepo per compilare upstream.
-- npm run check:ecologits verifica hash dei sorgenti e corrispondenza del bundle.
-- npm run build:zip crea l'archivio completo e riproducibile.
-
-Suite completa 0.3.10 superata: **313 test**, di cui 264 unitari/API e 49 DOM con jsdom. Eseguita con npm test, Node.js 24.22.3, Linux x64 e jsdom 24.1.3 dalle dipendenze inviate dall’utente. I 957 scenari numerici upstream sono inclusi in due test. L’ultimo esito senza errori fornito dal Mac riguarda la 0.3.8 (299/299); sulla 0.3.9 il Mac aveva riportato 312/313. Fonte dei risultati, riproduzione del vecchio errore e limiti della verifica sono in docs/VERIFICHE.md.
-
-## Documentazione
-
-Il punto di ripartenza, la checklist manuale e l’ordine del lavoro rimanente sono in docs/RIPARTENZA.md. La bozza da rivedere del report è in docs/BOZZA-REPORT.md.
-
-docs/ARCHITETTURA.md spiega il software e il percorso di una risposta.
-docs/METODOLOGIA.md spiega calcoli, riferimenti, unità e limiti.
-docs/DECISIONI.md documenta la scelta del motore e la regola dei riferimenti.
-
-Il codice dei metodi precedenti e gli esperimenti restano disponibili per riproducibilità, ma non sono caricati dal manifest. Gli archivi 0.1.9/0.2.0 e gli esperimenti sono documenti storici. Il notebook non documenta una calibrazione eseguita.
-
-Fonti e licenze sono in THIRD_PARTY_NOTICES.md. Il testo viene letto in memoria per il conteggio ma non viene salvato nei record, nel CSV o inviato a servizi di calcolo.
+- [Methodology](docs/METODOLOGIA.md)
+- [Architecture](docs/ARCHITETTURA.md)
+- [Third-party notices and licenses](THIRD_PARTY_NOTICES.md)
+- [EcoLogits](https://ecologits.ai/)
+- [EcoLogits.js source included in this repository](vendor/ecologits.js-3.0.0/README.md)
+- [js-tiktoken](https://github.com/dqbd/tiktoken)
