@@ -1,0 +1,10 @@
+{
+  "extDescription": {
+    "message": "Schätzt Energie, CO2e und Wasser jeder ChatGPT-Antwort, direkt unter der Antwort.",
+    "description": "Descrizione nella pagina delle estensioni"
+  },
+  "actionTitle": {
+    "message": "PromptFit: Energie, CO2 und Wasser deiner ChatGPT-Antworten",
+    "description": "Testo al passaggio del mouse sull’icona della barra"
+  }
+}

@@ -1,0 +1,67 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; place-items: center; background: #111; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* La storia: un riquadro verticale come su un telefono, con lo sfondo che cambia a ogni schermata. */
+.story { position: relative; width: min(420px, 100vw); height: min(760px, 100vh); overflow: hidden;
+  border-radius: 24px; color: #fff; display: flex; flex-direction: column; padding: 28px 22px 18px;
+  background: var(--bg, linear-gradient(160deg, #1d6b4f, #0f3d5c)); transition: background .5s ease; user-select: none; }
+@media (max-width: 440px) { .story { border-radius: 0; } }
+.story[data-theme="intro"] { --bg: linear-gradient(160deg, #0b6e4f, #08415c); }
+.story[data-theme="total"] { --bg: linear-gradient(160deg, #f2a65a, #c2412d); }
+.story[data-theme="chart"] { --bg: linear-gradient(160deg, #3a3cc9, #12185c); }
+.story[data-theme="eff"] { --bg: linear-gradient(160deg, #1e8e4a, #0c4a2c); }
+.story[data-theme="model"] { --bg: linear-gradient(160deg, #8a3ffc, #3b1580); }
+.story[data-theme="final"] { --bg: linear-gradient(160deg, #ff5f8f, #6b2fbf); }
+
+.progress { display: flex; gap: 4px; position: absolute; top: 12px; left: 16px; right: 16px; }
+.progress span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+.progress span.done { background: #fff; }
+.progress span.now { background: rgba(255,255,255,.3); }
+.progress span.now::after { content: ""; display: block; height: 100%; width: 100%; background: #fff; transform-origin: left;
+  animation: fill 7s linear forwards; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .progress span.now::after { animation: none; } .slide > * { animation: none !important; } }
+
+.close { position: absolute; top: 24px; right: 14px; background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; opacity: .8; }
+.demo { position: absolute; top: 26px; left: 18px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.25); }
+
+.slide { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 20px; }
+.slide > * { animation: rise .55s ease both; }
+.slide > *:nth-child(2) { animation-delay: .12s; } .slide > *:nth-child(3) { animation-delay: .24s; }
+.slide > *:nth-child(4) { animation-delay: .36s; } .slide > *:nth-child(5) { animation-delay: .48s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.slide h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.slide h2 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 750; }
+.slide p { margin: 0; }
+.big-emoji { font-size: 72px; line-height: 1; }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.sub { font-size: 16px; opacity: .92; }
+.huge { font-size: 76px; line-height: 1; font-weight: 850; letter-spacing: -.03em; }
+.note { font-size: 13px; opacity: .85; }
+
+/* Blocchi riusati dal popup: sugli sfondi colorati sempre nella versione chiara, anche col sistema in
+   modalità scura (i colori dei blocchi seguono color-scheme tramite light-dark()). */
+.slide .pf-blocks { color-scheme: light; }
+
+/* Grafico a barre. */
+.chart { width: 100%; height: auto; overflow: visible; }
+.chart .bar { fill: rgba(255,255,255,.55); }
+.chart .bar.best { fill: #7CF0A8; }
+.chart .lbl { fill: #fff; font-size: 11px; text-anchor: middle; opacity: .9; }
+.chart .val { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+.legend { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.legend b { color: #7CF0A8; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.2); }
+.again { align-self: flex-start; border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700;
+  background: #fff; color: #3b1580; cursor: pointer; }
+
+.again.ghost { background: rgba(255,255,255,.2); color: #fff; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.18); color: #fff; font-size: 22px; cursor: pointer; }
+.nav-btn:disabled { opacity: .3; cursor: default; }
+.hint { font-size: 11px; opacity: .7; text-align: center; }

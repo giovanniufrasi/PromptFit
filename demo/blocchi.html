@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>PromptFit — anteprima dei blocchi doppi</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f5f7; color: #1f2328; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p.note { margin: 0 0 20px; opacity: .7; }
+    .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+    .panel { width: 340px; padding: 14px; border-radius: 18px; background: #fafafa; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+    .panel h2 { margin: 0 0 10px; font-size: 13px; font-weight: 650; }
+    .icons { display: flex; gap: 10px; margin-top: 24px; padding: 12px; background: #fff; border-radius: 14px; width: fit-content; }
+    .icons figure { margin: 0; text-align: center; font-size: 11px; opacity: .8; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #171717; color: #ececec; }
+      .panel { background: #212121; }
+      .icons { background: #2a2a2a; }
+    }
+  </style>
+  <style id="blocks-css"></style>
+</head>
+<body>
+  <h1>Blocchi doppi</h1>
+  <p class="note">Stesso componente, dati diversi. Numeri di esempio.</p>
+  <div class="row">
+    <div class="panel"><h2>Questa risposta · GPT-6.1 Sol</h2><div id="risposta"></div></div>
+    <div class="panel"><h2>Questa chat</h2><div id="chat"></div></div>
+    <div class="panel"><h2>Ultimi 7 giorni · allenamento</h2><div id="settimana"></div></div>
+  </div>
+  <div class="icons" id="icone"></div>
+
+  <script src="../src/ui/locales/it.js"></script><script src="../src/ui/locales/en.js"></script><script src="../src/ui/locales/es.js"></script><script src="../src/ui/locales/fr.js"></script><script src="../src/ui/locales/de.js"></script><script src="../src/ui/locales/pt.js"></script><script src="../src/ui/i18n.js"></script>
+  <script src="../src/ui/format.js"></script>
+  <script src="../src/ui/icons.js"></script>
+  <script src="../src/ui/blocks.js"></script>
+  <script>
+    const PF = globalThis.PromptFit;
+    document.getElementById('blocks-css').textContent = PF.blocks.CSS;
+    document.getElementById('risposta').innerHTML = PF.blocks.render({ energyWh: 0.42, co2g: 0.15, waterMl: 0.9 });
+    document.getElementById('chat').innerHTML = PF.blocks.render({ energyWh: 7, co2g: 1.5, waterMl: 12 });
+    document.getElementById('settimana').innerHTML = PF.blocks.render({ energyWh: 38, co2g: 13, waterMl: 160 },
+      { deltas: { energyWh: -3, co2g: -1, waterMl: 6 } });
+    document.getElementById('icone').innerHTML = PF.icons.names
+      .map((n) => '<figure>' + PF.icons.icon(n) + '<figcaption>' + n + '</figcaption></figure>').join('');
+  </script>
+</body>
+</html>

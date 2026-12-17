@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>PromptFit</title>
+  <link rel="stylesheet" href="popup.css">
+  <style id="componentsCss"></style>
+</head>
+<body>
+  <header>
+    <h1>PromptFit</h1>
+    <!-- A fine mese e a fine anno: il riepilogo stile "Wrapped" (wrapped/wrapped.html), come pastiglia
+         nell'intestazione, così non allunga il popup oltre i 600 px di Chrome. -->
+    <div id="wrapLinks" class="wrap-links" hidden></div>
+    <div class="switch-row">
+      <span id="trainingLabel" data-i18n="popup.training">Allenamento</span>
+      <button id="training" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="trainingLabel">
+        <span class="knob"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="problem" class="problem" role="alert" hidden>
+    <p id="problemText"></p>
+    <button id="problemFix" type="button" data-i18n="popup.reconnect">Ricollega pagina</button>
+  </div>
+
+  <section class="scope" aria-labelledby="scopeTitle">
+    <!-- Selettore in stile Apple: la chat aperta (o oggi, fuori da una chat) oppure tutte le chat. -->
+    <div class="seg" role="tablist" aria-label="Ambito" data-i18n-aria="popup.scopeLabel">
+      <button id="scopeChat" class="seg-btn" type="button" role="tab" aria-selected="true"><span id="scopeTitle" data-i18n="popup.thisChat">Questa chat</span></button>
+      <button id="scopeAll" class="seg-btn" type="button" role="tab" aria-selected="false" data-i18n="popup.allChats">Tutte le chat</button>
+    </div>
+    <div id="blocks"></div>
+    <p id="scopeEmpty" class="empty" hidden></p>
+    <div class="scope-foot">
+      <p id="source" class="source"><span id="scopeCount"></span><a href="https://ecologits.ai/latest/methodology/llm_inference/" target="_blank" rel="noopener noreferrer" data-i18n="popup.source">Stime calcolate con EcoLogits</a></p>
+      <select id="allPeriod" class="mini" aria-label="Periodo" data-i18n-aria="popup.periodLabel" hidden>
+        <option value="1" data-i18n="period.1">Oggi</option>
+        <option value="7" selected data-i18n="period.7">Ultimi 7 giorni</option>
+        <option value="30" data-i18n="period.30">Ultimi 30 giorni</option>
+        <option value="0" data-i18n="period.0">Tutto</option>
+      </select>
+    </div>
+    <!-- "Su scala mondiale": il proprio uso moltiplicato per gli utenti di ChatGPT. -->
+    <div id="world" class="world" role="note" hidden>
+      <span id="worldLabel" class="tip-label" data-i18n="world.title">Su scala mondiale</span>
+      <p id="worldText"></p>
+      <p id="worldSource" class="world-source" data-i18n="world.source"></p>
+    </div>
+  </section>
+
+  <section id="trainingSection" class="training" hidden>
+    <!-- Riga "cruscotto": lancetta a sinistra, numero, didascalia e freccia a destra. -->
+    <div class="hero">
+      <div id="gauge"></div>
+      <div class="hero-text">
+        <p class="score"><b id="gaugeScore">–</b><span id="gaugeLabel" data-i18n="gauge.label">efficienza</span></p>
+        <p id="gaugeCaption" class="hero-caption" data-i18n="gauge.caption"></p>
+        <p id="gaugeChange" class="change" hidden></p>
+      </div>
+    </div>
+    <div class="week-head"><h2 data-i18n="popup.week">Ultimi 7 giorni</h2><span id="streak"></span></div>
+    <ol id="week" class="week"></ol>
+    <div id="savings" class="savings"></div>
+    <p id="savingsCaption" class="caption"></p>
+    <div id="tip" class="tip" role="note" hidden><span id="tipLabel" class="tip-label"></span><p id="tipText"></p></div>
+  </section>
+
+  <details id="more" class="more">
+    <summary data-i18n="popup.settings">Impostazioni e dati</summary>
+
+    <div class="setting">
+      <label for="lang" data-i18n="popup.language">Lingua</label>
+      <select id="lang"><option value="auto">Automatica</option><option value="it">Italiano</option><option value="en">English</option></select>
+    </div>
+
+    <div class="setting">
+      <h3 data-i18n="popup.byModel">Consumi per modello</h3>
+      <select id="period" aria-label="Periodo" data-i18n-aria="popup.periodLabel">
+        <option value="1" data-i18n="period.1">Oggi</option>
+        <option value="7" selected data-i18n="period.7">Ultimi 7 giorni</option>
+        <option value="30" data-i18n="period.30">Ultimi 30 giorni</option>
+        <option value="0" data-i18n="period.0">Tutto</option>
+      </select>
+    </div>
+    <p class="sub" id="summary">Nessuna risposta registrata.</p>
+    <ul id="byModel" class="models"></ul>
+    <p id="methodNote" class="note" hidden></p>
+
+    <p class="note" data-i18n="popup.privacy">Salviamo solo numeri (token, modello, stime), mai il testo delle conversazioni.</p>
+
+    <!-- Strumenti secondari: piccoli collegamenti, come "Stime calcolate con EcoLogits". -->
+    <nav class="links" aria-label="Dati">
+      <button id="export" class="link" type="button" data-i18n="popup.export">Esporta CSV</button>
+      <span aria-hidden="true">·</span>
+      <button id="clear" class="link" type="button" data-i18n="popup.clear">Cancella i dati</button>
+      <span aria-hidden="true">·</span>
+      <button id="wrapPreview" class="link" type="button" data-i18n="wrap.preview">Anteprima del riepilogo</button>
+      <span aria-hidden="true">·</span>
+      <button id="techToggle" class="link" type="button" aria-expanded="false" aria-controls="tech" data-i18n="popup.tech">Informazioni tecniche</button>
+    </nav>
+
+    <div id="tech" class="tech" hidden>
+      <section class="connection" aria-label="Stato nella pagina" data-i18n-aria="tech.pageStatus">
+        <div class="connection-title">PromptFit <span id="version"></span></div>
+        <p id="connectionStatus" role="status" data-i18n="tech.checking">Controllo della pagina…</p>
+        <p id="activeModel" class="note" aria-live="polite"></p>
+        <button id="reconnect" class="secondary" data-i18n="popup.reconnect">Ricollega pagina</button>
+        <details><summary data-i18n="tech.diagnostics">Diagnostica</summary><pre id="diagnostics"></pre></details>
+      </section>
+    </div>
+  </details>
+
+  <script src="../vendor/ecologits-3.0.0.js"></script>
+  <script src="../src/estimator/models.js"></script>
+  <script src="../src/estimator/estimator.js"></script>
+  <script src="../src/ui/locales/it.js"></script><script src="../src/ui/locales/en.js"></script><script src="../src/ui/locales/es.js"></script><script src="../src/ui/locales/fr.js"></script><script src="../src/ui/locales/de.js"></script><script src="../src/ui/locales/pt.js"></script><script src="../src/ui/i18n.js"></script>
+  <script src="../src/ui/format.js"></script>
+  <script src="../src/ui/icons.js"></script>
+  <script src="../src/ui/blocks.js"></script>
+  <script src="../src/ui/toolbar-icon.js"></script>
+  <script src="../src/ui/gauge.js"></script>
+  <script src="../src/diagnostics/status.js"></script>
+  <script src="../src/storage/report.js"></script>
+  <script src="../src/storage/training.js"></script>
+  <script src="../src/storage/store.js"></script>
+  <script src="../src/storage/records.js"></script>
+  <script src="../src/storage/wrapped.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

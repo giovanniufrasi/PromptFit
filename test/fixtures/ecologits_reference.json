@@ -1,0 +1,136 @@
+{
+  "ecologits_version": "0.11.3",
+  "units": "kWh, kgCO2eq, L, s",
+  "cases": [
+    {
+      "input": {
+        "activeB": 88,
+        "totalB": 440,
+        "outputTokens": 500,
+        "batchSize": 64,
+        "quantBits": 16,
+        "gpuMemoryGB": 80,
+        "pue": 1.2,
+        "wueDatacenter": 0.569,
+        "tps": null,
+        "gwpElec": 0.3844,
+        "wueElec": 3.1321
+      },
+      "expected": {
+        "gpu_required_count": 16,
+        "generation_latency": 49.57303940229524,
+        "gpu_energy": 4.531885176490015e-05,
+        "server_energy": 0.000516385827107242,
+        "request_it_energy": 0.0012414874553456443,
+        "request_energy": 0.0014897849464147732,
+        "request_usage_gwp": 0.0005726733334018389,
+        "request_usage_wcf": 0.005372561792757383,
+        "request_embodied_gwp": 0.0001290964567768105
+      }
+    },
+    {
+      "input": {
+        "activeB": 88,
+        "totalB": 440,
+        "outputTokens": 500,
+        "batchSize": 128,
+        "quantBits": 8,
+        "gpuMemoryGB": 141,
+        "pue": 1.2,
+        "wueDatacenter": 0.569,
+        "tps": null,
+        "gwpElec": 0.3844,
+        "wueElec": 3.1321
+      },
+      "expected": {
+        "gpu_required_count": 4,
+        "generation_latency": 59.554832399697666,
+        "gpu_energy": 3.249428635138823e-05,
+        "server_energy": 7.754535468710634e-05,
+        "request_it_energy": 0.00020752250009265926,
+        "request_energy": 0.0002490270001111911,
+        "request_usage_gwp": 9.572597884274186e-05,
+        "request_usage_wcf": 0.0008980577696009848,
+        "request_embodied_gwp": 1.9386338671776584e-05
+      }
+    },
+    {
+      "input": {
+        "activeB": 195,
+        "totalB": 900,
+        "outputTokens": 800,
+        "batchSize": 64,
+        "quantBits": 8,
+        "gpuMemoryGB": 192,
+        "pue": 1.2,
+        "wueDatacenter": 0.569,
+        "tps": 70.0,
+        "gwpElec": 0.3844,
+        "wueElec": 3.1321
+      },
+      "expected": {
+        "gpu_required_count": 8,
+        "generation_latency": 11.428571428571429,
+        "gpu_energy": 0.00012125199155732428,
+        "server_energy": 5.9523809523809524e-05,
+        "request_it_energy": 0.0010295397419824038,
+        "request_energy": 0.0012354476903788845,
+        "request_usage_gwp": 0.0004749060921816432,
+        "request_usage_wcf": 0.0044553538242236915,
+        "request_embodied_gwp": 1.4880952380952381e-05
+      }
+    },
+    {
+      "input": {
+        "activeB": 12,
+        "totalB": 50,
+        "outputTokens": 300,
+        "batchSize": 32,
+        "quantBits": 16,
+        "gpuMemoryGB": 80,
+        "pue": 1.12,
+        "wueDatacenter": 0.3,
+        "tps": null,
+        "gwpElec": 0.3844,
+        "wueElec": 3.1321
+      },
+      "expected": {
+        "gpu_required_count": 2,
+        "generation_latency": 11.279284887030062,
+        "gpu_energy": 1.5092810620645745e-05,
+        "server_energy": 2.9373137726640786e-05,
+        "request_it_energy": 5.955875896793227e-05,
+        "request_energy": 6.670581004408416e-05,
+        "request_usage_gwp": 2.564171338094595e-05,
+        "request_usage_wcf": 0.00022679689532945565,
+        "request_embodied_gwp": 7.343284431660197e-06
+      }
+    },
+    {
+      "input": {
+        "activeB": 39,
+        "totalB": 180,
+        "outputTokens": 1200,
+        "batchSize": 96,
+        "quantBits": 8,
+        "gpuMemoryGB": 80,
+        "pue": 1.2,
+        "wueDatacenter": 0.569,
+        "tps": 120.0,
+        "gwpElec": 0.3844,
+        "wueElec": 3.1321
+      },
+      "expected": {
+        "gpu_required_count": 4,
+        "generation_latency": 10.0,
+        "gpu_energy": 6.725345724720863e-05,
+        "server_energy": 1.736111111111111e-05,
+        "request_it_energy": 0.00028637494009994564,
+        "request_energy": 0.00034364992811993476,
+        "request_usage_gwp": 0.00013209903236930293,
+        "request_usage_wcf": 0.0012392932807813166,
+        "request_embodied_gwp": 4.340277777777778e-06
+      }
+    }
+  ]
+}

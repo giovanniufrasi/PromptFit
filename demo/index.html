@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>PromptFit — demo offline</title>
+<!--
+  Pagina demo: imita (in modo semplificato) una conversazione di chatgpt.com e carica gli stessi
+  script dell'estensione. Utile per sviluppare la UI senza account e come piano B per la demo
+  in aula se il Wi-Fi non funziona. Aprila con doppio clic (file://).
+-->
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: #fff; color: #0d0d0d; }
+  @media (prefers-color-scheme: dark) { body { background: #212121; color: #ececec; } .bubble { background: #303030 !important; } }
+  /* Come chatgpt.com: il tema scelto in ChatGPT (classe su <html>) vale più di quello del sistema. */
+  html.dark body { background: #212121; color: #ececec; } html.dark .bubble { background: #303030 !important; } html.dark .actions { color: #b4b4b4; }
+  html.light body { background: #fff; color: #0d0d0d; } html.light .bubble { background: #f4f4f4 !important; } html.light .actions { color: #5d5d5d; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 160px; }
+  article { margin: 28px 0; }
+  .user { display: flex; justify-content: flex-end; }
+  .bubble { background: #f4f4f4; border-radius: 18px; padding: 10px 16px; max-width: 70%; }
+  .thinking { font-size: 14px; opacity: .6; margin-bottom: 6px; }
+  .thinking button { all: unset; cursor: pointer; }
+  .actions { display: flex; align-items: center; gap: 2px; margin-top: 6px; color: #5d5d5d; }
+  @media (prefers-color-scheme: dark) { .actions { color: #b4b4b4; } }
+  .actions > button { all: unset; width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 8px; cursor: pointer; }
+  .actions > button:hover { background: rgba(127,127,127,.15); }
+  .actions svg { width: 18px; height: 18px; }
+  #composer { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(720px, 92vw); border-radius: 26px; border: 1px solid rgba(127,127,127,.3); padding: 14px 20px; opacity: .6; }
+</style>
+<script>
+  // finto chrome.storage per la pagina demo
+  window.chrome = window.chrome || {};
+  const mem = {};
+  window.chrome.storage = { local: { get: async (k) => (k in mem ? { [k]: mem[k] } : {}), set: async (o) => Object.assign(mem, o), remove: async (k) => delete mem[k] } };
+  window.PromptFitConfig = { FORCE_ADAPTER: 'chatgpt', DEBUG: true };
+</script>
+</head>
+<body>
+<main id="thread">
+  <article data-testid="conversation-turn-1">
+    <div class="user"><div class="bubble" data-message-author-role="user" data-message-id="u1"><div class="whitespace-pre-wrap">Spiegami in poche righe perché il cielo è blu.</div></div></div>
+  </article>
+
+  <article data-testid="conversation-turn-2">
+    <div data-message-author-role="assistant" data-message-id="a1" data-message-model-slug="gpt-5-6-luna">
+      <div class="markdown"><p>Il cielo è blu per la <strong>diffusione di Rayleigh</strong>: le molecole dell'aria diffondono la luce con un'intensità inversamente proporzionale alla quarta potenza della lunghezza d'onda. La luce blu, più corta, viene diffusa molto più della rossa e arriva ai nostri occhi da tutte le direzioni del cielo.</p></div>
+    </div>
+    <div class="actions">
+      <button data-testid="copy-turn-action-button" aria-label="Copia"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button aria-label="Mi piace"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm2 9h8.5a2 2 0 0 0 2-1.6l1.3-6A2 2 0 0 0 18.8 10H14l.8-4a1.6 1.6 0 0 0-3-1L9 10v10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button aria-label="Non mi piace"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9h3zm2 9h8.5a2 2 0 0 0 2-1.6l1.3-6A2 2 0 0 0 18.8 10H14l.8-4a1.6 1.6 0 0 0-3-1L9 10v10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button aria-label="Rigenera"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </article>
+
+  <article data-testid="conversation-turn-3">
+    <div class="user"><div class="bubble" data-message-author-role="user" data-message-id="u2"><div class="whitespace-pre-wrap">Dimostra che la radice quadrata di 2 è irrazionale.</div></div></div>
+  </article>
+
+  <article data-testid="conversation-turn-4">
+    <div class="thinking"><button><span>Ragionato per 18s</span></button></div>
+    <div data-message-author-role="assistant" data-message-id="a2" data-message-model-slug="gpt-5-5-thinking">
+      <div class="markdown"><p>Supponiamo per assurdo che √2 = p/q con p e q interi coprimi. Allora p² = 2q², quindi p² è pari e dunque anche p è pari: p = 2k. Sostituendo, 4k² = 2q², cioè q² = 2k², quindi anche q è pari. Ma allora p e q hanno il fattore comune 2, contro l'ipotesi che fossero coprimi. Contraddizione: √2 è irrazionale. ∎</p></div>
+    </div>
+    <div class="actions">
+      <button data-testid="copy-turn-action-button" aria-label="Copia"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button aria-label="Mi piace"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm2 9h8.5a2 2 0 0 0 2-1.6l1.3-6A2 2 0 0 0 18.8 10H14l.8-4a1.6 1.6 0 0 0-3-1L9 10v10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button aria-label="Non mi piace"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9h3zm2 9h8.5a2 2 0 0 0 2-1.6l1.3-6A2 2 0 0 0 18.8 10H14l.8-4a1.6 1.6 0 0 0-3-1L9 10v10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button aria-label="Rigenera"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </article>
+</main>
+<div id="composer">Chiedi qualsiasi cosa</div>
+
+<script src="../vendor/tiktoken-o200k.js"></script>
+<script src="../vendor/ecologits-3.0.0.js"></script>
+<script src="../src/estimator/models.js"></script>
+
+<script src="../src/estimator/estimator.js"></script>
+<script src="../src/tokenizer/tokenizer.js"></script>
+<script src="../src/ui/locales/it.js"></script><script src="../src/ui/locales/en.js"></script><script src="../src/ui/locales/es.js"></script><script src="../src/ui/locales/fr.js"></script><script src="../src/ui/locales/de.js"></script><script src="../src/ui/locales/pt.js"></script><script src="../src/ui/i18n.js"></script><script src="../src/ui/format.js"></script><script src="../src/ui/icons.js"></script><script src="../src/ui/blocks.js"></script>
+<script src="../src/ui/widget.js"></script>
+<script src="../src/storage/store.js"></script>
+<script src="../src/storage/records.js"></script>
+<script src="../src/adapters/chatgpt.js"></script>
+<script src="../src/content.js"></script>
+</body>
+</html>

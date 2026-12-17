@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "PromptFit",
+  "version": "1.2.2",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr3gY8RUGMYhiCSYP2p34DQCt4FmQG+qPdiyIxo9EKX/7pcUxykq2KWeX6LFqltr/qTre98xlZ/pDIY5Nm89ShL29orf6nzhlDQWUheSeGJhetY15/kDYyzSHtLEcg976X3nGP3PngZkq6HaWyjnaucsMecVkrvPvzb7cMEwwKQ78p7OxzULwdwLTqSwbPRHYCgux9EYXkD8BzJcm68O6xy+1oDvJUy07Q4aB1HiSOrlxab6SfGUxTV9oliWGkU0z81Aitnj2dgv0hZtocqbZMLfzk0Yw34YplhRpZXgybSQPrIq6x/3HX+UfliTPsvAgbsJ+Dese0OCtA6ZRoAKtVQIDAQAB",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "src/diagnostics/bootstrap.js",
+        "vendor/tiktoken-o200k.js",
+        "vendor/ecologits-3.0.0.js",
+        "src/estimator/models.js",
+        "src/estimator/estimator.js",
+        "src/tokenizer/tokenizer.js",
+        "src/ui/locales/it.js",
+        "src/ui/locales/en.js",
+        "src/ui/locales/es.js",
+        "src/ui/locales/fr.js",
+        "src/ui/locales/de.js",
+        "src/ui/locales/pt.js",
+        "src/ui/i18n.js",
+        "src/ui/format.js",
+        "src/ui/icons.js",
+        "src/ui/blocks.js",
+        "src/ui/widget.js",
+        "src/storage/store.js",
+        "src/storage/records.js",
+        "src/adapters/chatgpt.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "src/storage/background.js"
+  }
+}

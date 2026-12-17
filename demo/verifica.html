@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PromptFit — verifica locale 1.2.2</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.5 system-ui,sans-serif; max-width: 860px; margin: 36px auto; padding: 0 20px; }
+    h1 { font-size: 24px; } h2 { font-size: 18px; margin-top: 28px; }
+    article, [data-turn-key] { padding: 16px; margin: 12px 0; border: 1px solid #8886; border-radius: 12px; }
+    .turn-action-controls, .actions { display: flex; gap: 8px; align-items: center; }
+    button { font: inherit; padding: 5px 8px; }
+    .pass { color: light-dark(#21633d,#9cdfb4); } .fail { color: light-dark(#ad3028,#ffaea5); }
+  </style>
+  <script src="verify-setup.js"></script>
+</head>
+<body>
+  <h1>PromptFit 1.2.2 — verifica locale</h1>
+  <p>Questa pagina usa solo messaggi sintetici e gli stessi script dell'estensione.
+    Gli indicatori qui verificano l'interfaccia; non sono misure sperimentali di consumo.</p>
+  <strong id="outcome">Controlli in corso…</strong><ul id="checks"></ul>
+  <form aria-label="Compositore sintetico">
+    <textarea id="prompt-textarea" placeholder="Compositore di prova"></textarea>
+    <button id="verify-model" type="button">GPT-6.1 Sol Massimo</button>
+  </form>
+  <section id="legacy">
+    <h2>Struttura precedente</h2>
+    <article data-testid="conversation-turn-1">
+      <div data-message-author-role="user" data-message-id="verify-u1"><div class="whitespace-pre-wrap">Messaggio di prova.</div></div>
+    </article>
+    <article data-testid="conversation-turn-2">
+      <div data-message-author-role="assistant" data-message-id="verify-a1" data-message-model-slug="gpt-4o">
+        <div class="markdown"><p>RISPOSTA_SINTETICA: prima risposta di prova.</p></div>
+      </div>
+      <div class="actions"><button data-testid="copy-turn-action-button">Copia</button></div>
+    </article>
+    <article data-testid="conversation-turn-3">
+      <div data-message-author-role="assistant" data-message-id="verify-a2"><div class="markdown"><p>RISPOSTA_SINTETICA: seconda risposta di prova.</p></div></div>
+      <div class="actions"><button data-testid="copy-turn-action-button">Copia</button></div>
+    </article>
+  </section>
+  <section id="virtual">
+    <h2>Struttura virtualizzata</h2>
+    <div data-turn-key="verify-v1"><div data-content-search-turn-key="verify-v1"><div class="flex flex-col gap-1.5">
+      <div class="group flex flex-col" data-talvt-turn-state="complete">
+        <div class="group/user-message flex flex-col items-end gap-2" data-chatgpt-search-unit-key="verify-user-unit">
+          <div class="group/user-message flex w-full flex-col gap-1 items-end">
+            <div>MESSAGGIO_UTENTE_DI_PROVA: questa è una domanda.</div>
+            <div class="flex flex-row-reverse items-center gap-1">
+              <div class="isolate opacity-0" style="opacity:0">
+                <div class="turn-action-controls"><button aria-label="Copia">Copia</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div><p>RISPOSTA_SINTETICA: prima risposta del nuovo layout.</p></div>
+        <div class="turn-action-controls justify-start" data-verify-assistant-actions><div><button aria-label="Copia">Copia</button><button aria-label="Read aloud">Ascolta</button></div></div>
+      </div>
+    </div></div></div>
+    <div data-turn-key="verify-v2"><div data-content-search-turn-key="verify-v2"><div class="flex flex-col gap-1.5">
+      <div class="group flex flex-col" data-talvt-turn-state="complete">
+        <div><p>RISPOSTA_SINTETICA: seconda risposta del nuovo layout.</p></div>
+        <div class="turn-action-controls justify-start"><div><button aria-label="Copia">Copia</button></div></div>
+      </div>
+    </div></div></div>
+  </section>
+  <script src="../src/diagnostics/bootstrap.js"></script>
+  <script src="../vendor/tiktoken-o200k.js"></script>
+  <script src="../vendor/ecologits-3.0.0.js"></script>
+  <script src="../src/estimator/models.js"></script>
+  
+<script src="../src/estimator/estimator.js"></script>
+  <script src="../src/tokenizer/tokenizer.js"></script>
+  <script src="../src/ui/locales/it.js"></script><script src="../src/ui/locales/en.js"></script><script src="../src/ui/locales/es.js"></script><script src="../src/ui/locales/fr.js"></script><script src="../src/ui/locales/de.js"></script><script src="../src/ui/locales/pt.js"></script><script src="../src/ui/i18n.js"></script><script src="../src/ui/format.js"></script><script src="../src/ui/icons.js"></script><script src="../src/ui/blocks.js"></script>
+  <script src="../src/ui/widget.js"></script>
+  <script src="../src/storage/store.js"></script>
+<script src="../src/storage/records.js"></script>
+  <script src="../src/adapters/chatgpt.js"></script>
+  <script src="../src/content.js"></script>
+  <script src="verify.js"></script>
+</body>
+</html>

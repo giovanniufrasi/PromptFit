@@ -1,0 +1,119 @@
+{
+  "reviewedAt": "2026-11-22",
+  "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+  "note": "Sottoinsieme verificato del catalogo pubblico; non è il catalogo completo del pacchetto 0.11.3.",
+  "models": {
+    "gpt-4o": {
+      "label": "GPT-4o",
+      "active": [
+        44,
+        132
+      ],
+      "total": 440,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.4": {
+      "label": "GPT-5.4",
+      "active": [
+        45,
+        150
+      ],
+      "total": 450,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.5": {
+      "label": "GPT-5.5",
+      "active": [
+        90,
+        300
+      ],
+      "total": 900,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.5-pro": {
+      "label": "GPT-5.5 Pro",
+      "active": [
+        540,
+        1800
+      ],
+      "total": 5400,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.6-sol": {
+      "label": "GPT-5.6 Sol",
+      "active": [
+        90,
+        300
+      ],
+      "total": 900,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.6-terra": {
+      "label": "GPT-5.6 Terra",
+      "active": [
+        45,
+        150
+      ],
+      "total": 450,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.6-luna": {
+      "label": "GPT-5.6 Luna",
+      "active": [
+        18,
+        60
+      ],
+      "total": 180,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-4o-mini": {
+      "label": "GPT-4o mini",
+      "active": [
+        8,
+        28
+      ],
+      "dense": true,
+      "source": "https://github.com/mlco2/ecologits/blob/main/ecologits/data/models.json",
+      "profileVersion": "snapshot-reviewed-2026-11-22",
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    }
+  }
+}

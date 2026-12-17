@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptFit</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="wrapped.css">
+  <style id="componentsCss"></style>
+</head>
+<body>
+  <!-- Riepilogo a schermate, come le "storie": barre di avanzamento in alto, tocco a destra/sinistra o frecce. -->
+  <main id="story" class="story" aria-live="polite">
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <span id="demo" class="demo" hidden></span>
+    <button id="close" class="close" type="button" aria-label="Chiudi">✕</button>
+    <section id="slide" class="slide"></section>
+    <nav class="nav">
+      <button id="prev" type="button" class="nav-btn">‹</button>
+      <span id="hint" class="hint"></span>
+      <button id="next" type="button" class="nav-btn">›</button>
+    </nav>
+  </main>
+  <script src="../vendor/ecologits-3.0.0.js"></script>
+  <script src="../src/estimator/models.js"></script>
+  <script src="../src/estimator/estimator.js"></script>
+  <script src="../src/ui/locales/it.js"></script><script src="../src/ui/locales/en.js"></script><script src="../src/ui/locales/es.js"></script><script src="../src/ui/locales/fr.js"></script><script src="../src/ui/locales/de.js"></script><script src="../src/ui/locales/pt.js"></script><script src="../src/ui/i18n.js"></script>
+  <script src="../src/ui/format.js"></script>
+  <script src="../src/ui/icons.js"></script>
+  <script src="../src/ui/blocks.js"></script>
+  <script src="../src/storage/report.js"></script>
+  <script src="../src/storage/training.js"></script>
+  <script src="../src/storage/store.js"></script>
+  <script src="../src/storage/records.js"></script>
+  <script src="../src/storage/wrapped.js"></script>
+  <script src="wrapped.js"></script>
+</body>
+</html>
